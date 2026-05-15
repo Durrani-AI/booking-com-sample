@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #f8fafc;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+
+@layer components {
+  .card {
+    @apply bg-slate-800 border border-slate-700 rounded-lg;
+  }
+
+  .btn-primary {
+    @apply bg-amber-500 text-slate-900 font-semibold px-5 py-2.5 rounded-lg
+           transition-colors duration-150 hover:bg-amber-400
+           active:bg-amber-600 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent text-slate-300 font-medium px-5 py-2.5 rounded-lg
+           border border-slate-600 transition-colors duration-150
+           hover:border-slate-500 hover:text-slate-100
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .input {
+    @apply bg-slate-800 border border-slate-600 text-slate-100 rounded-lg px-4 py-2.5
+           text-sm focus:outline-none focus:border-amber-500
+           placeholder:text-slate-500 transition-colors duration-150;
+  }
+
+  .label {
+    @apply text-xs font-medium text-slate-400 uppercase tracking-wider mb-1.5 block;
+  }
+
+  .skeleton {
+    @apply bg-slate-700 rounded-lg animate-pulse;
+  }
+}
+
+::selection {
+  background: #f59e0b;
+  color: #0f172a;
+}
